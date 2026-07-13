@@ -466,35 +466,34 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:280px;backgro
 const BACKEND_URL = 'https://gto-registratie.onrender.com';
 
 const T = {
-  nl:{max_age_notice:'Dit uittreksel mag maximaal 1 jaar oud zijn.',logoSub:'Monteur Registratie',plbl1:'Gegevens',plbl2:'Documenten',plbl3:'Versturen',lbl_s1:'Stap 1 van 3',lbl_s2:'Stap 2 van 3',lbl_s3:'Stap 3 van 3',lbl_t1:'Uw gegevens',lbl_t2:'Documenten uploaden',lbl_t3:'Controleer & Verstuur',lbl_d1:'Vul uw persoonlijke en bedrijfsgegevens in.',lbl_d2:'Upload alle verplichte documenten en vul de geldigheidsdatums in.',lbl_d3:'Controleer uw gegevens voordat u verstuurt.',lbl_adres:'Adres',lbl_telefoon:'Telefoonnummer',lbl_opt_tel:'(optioneel)',lbl_privacy_link:'Gegevensbescherming & AVG-informatie',lbl_anders_tab:'Anders',lbl_anders_sub:'Internationaal',lbl_handelsreg:'Handelsregister Nummer',lbl_belasting:'Belasting Nummer',lbl_opt3:'(optioneel)',lbl_voornaam:'Voornaam',lbl_achternaam:'Achternaam',lbl_bedrijfsnaam:'Bedrijfsnaam',lbl_geboortedatum:'Geboortedatum',lbl_geboorteplaats:'Geboorteplaats',lbl_email:'E-mailadres',lbl_regtype:'Registratietype',lbl_kvk:'KvK-nummer',lbl_btw:'BTW-nummer',lbl_regon:'REGON-nummer',lbl_nip:'NIP-nummer',lbl_opt1:'(optioneel)',lbl_opt2:'(optioneel)',lbl_send:'Versturen naar GTO',sendingTxt:'Verzenden naar GTO Nederland...',lbl_success_title:'Aanmelding ontvangen!',lbl_btnNext1:'Volgende',lbl_btnNext2:'Controleren',lbl_ref:'Referentie:',err_req:'Verplicht',err_email:'Ongeldig e-mailadres',err_kvk:'Verplicht (8 cijfers)',err_regon:'Verplicht (9 of 14 cijfers)',drag:'Sleep bestand hiernaartoe',browse:'Tik om te bladeren',uploaded_lbl:'Geüpload:',of_lbl:'van',id_lbl:'Identiteitsbewijs',id_nr:'Documentnummer',id_geldig:'Geldig tot',id_id:'ID kaart',id_passport:'Paspoort',geldig_tot:'Geldig tot',aangeschaft:'Vervaardigd op',alert_missing:'Upload eerst alle verplichte documenten:\n',successDesc_tpl:'Bedankt, {naam}. GTO Nederland heeft uw aanmelding ontvangen en neemt contact met u op.'},
-  en:{max_age_notice:'This extract must not be older than 1 year.',logoSub:'Contractor Registration',plbl1:'Details',plbl2:'Documents',plbl3:'Submit',lbl_s1:'Step 1 of 3',lbl_s2:'Step 2 of 3',lbl_s3:'Step 3 of 3',lbl_t1:'Your details',lbl_t2:'Upload documents',lbl_t3:'Review & Submit',lbl_d1:'Please fill in your personal and company details.',lbl_d2:'Upload all required documents and fill in validity dates.',lbl_d3:'Review your details before submitting.',lbl_adres:'Address',lbl_telefoon:'Phone number',lbl_opt_tel:'(optional)',lbl_privacy_link:'Data Protection & GDPR Information',lbl_anders_tab:'Other',lbl_anders_sub:'International',lbl_handelsreg:'Trade Register Number',lbl_belasting:'Tax Number',lbl_opt3:'(optional)',lbl_voornaam:'First name',lbl_achternaam:'Last name',lbl_bedrijfsnaam:'Company name',lbl_geboortedatum:'Date of birth',lbl_geboorteplaats:'Place of birth',lbl_email:'Email address',lbl_regtype:'Registration type',lbl_kvk:'KvK number',lbl_btw:'VAT number',lbl_regon:'REGON number',lbl_nip:'NIP number',lbl_opt1:'(optional)',lbl_opt2:'(optional)',lbl_send:'Submit to GTO',sendingTxt:'Sending to GTO Nederland...',lbl_success_title:'Registration received!',lbl_btnNext1:'Next',lbl_btnNext2:'Review',lbl_ref:'Reference:',err_req:'Required',err_email:'Invalid email address',err_kvk:'Required (8 digits)',err_regon:'Required (9 or 14 digits)',drag:'Drop file here',browse:'Tap to browse',uploaded_lbl:'Uploaded:',of_lbl:'of',id_lbl:'Identity document',id_nr:'Document number',id_geldig:'Valid until',id_id:'ID card',id_passport:'Passport',geldig_tot:'Valid until',aangeschaft:'Manufactured on',alert_missing:'Please upload all required documents first:\n',successDesc_tpl:'Thank you, {naam}. GTO Nederland has received your registration.'},
-  pl:{max_age_notice:'Ten wyciąg nie może być starszy niż 1 rok.',logoSub:'Rejestracja Montera',plbl1:'Dane',plbl2:'Dokumenty',plbl3:'Wyślij',lbl_s1:'Krok 1 z 3',lbl_s2:'Krok 2 z 3',lbl_s3:'Krok 3 z 3',lbl_t1:'Twoje dane',lbl_t2:'Prześlij dokumenty',lbl_t3:'Sprawdź i wyślij',lbl_d1:'Wypełnij swoje dane osobowe i firmowe.',lbl_d2:'Prześlij wszystkie wymagane dokumenty i podaj daty ważności.',lbl_d3:'Sprawdź swoje dane przed wysłaniem.',lbl_adres:'Adres',lbl_telefoon:'Numer telefonu',lbl_opt_tel:'(opcjonalne)',lbl_privacy_link:'Ochrona danych & informacje RODO',lbl_anders_tab:'Inne',lbl_anders_sub:'Międzynarodowe',lbl_handelsreg:'Numer rejestru handlowego',lbl_belasting:'Numer podatkowy',lbl_opt3:'(opcjonalne)',lbl_voornaam:'Imię',lbl_achternaam:'Nazwisko',lbl_bedrijfsnaam:'Nazwa firmy',lbl_geboortedatum:'Data urodzenia',lbl_geboorteplaats:'Miejsce urodzenia',lbl_email:'Adres e-mail',lbl_regtype:'Typ rejestracji',lbl_kvk:'Numer KvK',lbl_btw:'Numer VAT',lbl_regon:'Numer REGON',lbl_nip:'Numer NIP',lbl_opt1:'(opcjonalne)',lbl_opt2:'(opcjonalne)',lbl_send:'Wyślij do GTO',sendingTxt:'Wysyłanie do GTO Nederland...',lbl_success_title:'Rejestracja otrzymana!',lbl_btnNext1:'Dalej',lbl_btnNext2:'Sprawdź',lbl_ref:'Numer ref.:',err_req:'Wymagane',err_email:'Nieprawidłowy adres e-mail',err_kvk:'Wymagane (8 cyfr)',err_regon:'Wymagane (9 lub 14 cyfr)',drag:'Upuść plik tutaj',browse:'Dotknij, aby przeglądać',uploaded_lbl:'Przesłano:',of_lbl:'z',id_lbl:'Dokument tożsamości',id_nr:'Numer dokumentu',id_geldig:'Ważny do',id_id:'Dowód osobisty',id_passport:'Paszport',geldig_tot:'Ważny do',aangeschaft:'Sporządzono dnia',alert_missing:'Najpierw prześlij wszystkie wymagane dokumenty:\n',successDesc_tpl:'Dziękujemy, {naam}. GTO Nederland otrzymało Twoją rejestrację.'}
+  nl:{max_age_notice:'Dit uittreksel mag maximaal 3 maanden oud zijn.',logoSub:'Monteur Registratie',plbl1:'Gegevens',plbl2:'Documenten',plbl3:'Versturen',lbl_s1:'Stap 1 van 3',lbl_s2:'Stap 2 van 3',lbl_s3:'Stap 3 van 3',lbl_t1:'Uw gegevens',lbl_t2:'Documenten uploaden',lbl_t3:'Controleer & Verstuur',lbl_d1:'Vul uw persoonlijke en bedrijfsgegevens in.',lbl_d2:'Upload alle verplichte documenten en vul de geldigheidsdatums in.',lbl_d3:'Controleer uw gegevens voordat u verstuurt.',lbl_adres:'Adres',lbl_telefoon:'Telefoonnummer',lbl_opt_tel:'(optioneel)',lbl_privacy_link:'Gegevensbescherming & AVG-informatie',lbl_anders_tab:'Anders',lbl_anders_sub:'Internationaal',lbl_handelsreg:'Handelsregister Nummer',lbl_belasting:'Belasting Nummer',lbl_opt3:'(optioneel)',lbl_voornaam:'Voornaam',lbl_achternaam:'Achternaam',lbl_bedrijfsnaam:'Bedrijfsnaam',lbl_geboortedatum:'Geboortedatum',lbl_geboorteplaats:'Geboorteplaats',lbl_email:'E-mailadres',lbl_regtype:'Registratietype',lbl_kvk:'KvK-nummer',lbl_btw:'BTW-nummer',lbl_regon:'REGON-nummer',lbl_nip:'NIP-nummer',lbl_opt1:'(optioneel)',lbl_opt2:'(optioneel)',lbl_send:'Versturen naar GTO',sendingTxt:'Verzenden naar GTO Nederland...',lbl_success_title:'Aanmelding ontvangen!',lbl_btnNext1:'Volgende',lbl_btnNext2:'Controleren',lbl_ref:'Referentie:',err_req:'Verplicht',err_email:'Ongeldig e-mailadres',err_kvk:'Verplicht (8 cijfers)',err_regon:'Verplicht (9 of 14 cijfers)',drag:'Sleep bestand hiernaartoe',browse:'Tik om te bladeren',uploaded_lbl:'Geüpload:',of_lbl:'van',id_lbl:'Identiteitsbewijs',id_nr:'Documentnummer',id_geldig:'Geldig tot',id_id:'ID kaart',id_passport:'Paspoort',geldig_tot:'Geldig tot',aangeschaft:'Vervaardigd op',alert_missing:'Upload eerst alle verplichte documenten:\n',successDesc_tpl:'Bedankt, {naam}. GTO Nederland heeft uw aanmelding ontvangen en neemt contact met u op.'},
+  en:{max_age_notice:'This extract must not be older than 3 months.',logoSub:'Contractor Registration',plbl1:'Details',plbl2:'Documents',plbl3:'Submit',lbl_s1:'Step 1 of 3',lbl_s2:'Step 2 of 3',lbl_s3:'Step 3 of 3',lbl_t1:'Your details',lbl_t2:'Upload documents',lbl_t3:'Review & Submit',lbl_d1:'Please fill in your personal and company details.',lbl_d2:'Upload all required documents and fill in validity dates.',lbl_d3:'Review your details before submitting.',lbl_adres:'Address',lbl_telefoon:'Phone number',lbl_opt_tel:'(optional)',lbl_privacy_link:'Data Protection & GDPR Information',lbl_anders_tab:'Other',lbl_anders_sub:'International',lbl_handelsreg:'Trade Register Number',lbl_belasting:'Tax Number',lbl_opt3:'(optional)',lbl_voornaam:'First name',lbl_achternaam:'Last name',lbl_bedrijfsnaam:'Company name',lbl_geboortedatum:'Date of birth',lbl_geboorteplaats:'Place of birth',lbl_email:'Email address',lbl_regtype:'Registration type',lbl_kvk:'KvK number',lbl_btw:'VAT number',lbl_regon:'REGON number',lbl_nip:'NIP number',lbl_opt1:'(optional)',lbl_opt2:'(optional)',lbl_send:'Submit to GTO',sendingTxt:'Sending to GTO Nederland...',lbl_success_title:'Registration received!',lbl_btnNext1:'Next',lbl_btnNext2:'Review',lbl_ref:'Reference:',err_req:'Required',err_email:'Invalid email address',err_kvk:'Required (8 digits)',err_regon:'Required (9 or 14 digits)',drag:'Drop file here',browse:'Tap to browse',uploaded_lbl:'Uploaded:',of_lbl:'of',id_lbl:'Identity document',id_nr:'Document number',id_geldig:'Valid until',id_id:'ID card',id_passport:'Passport',geldig_tot:'Valid until',aangeschaft:'Manufactured on',alert_missing:'Please upload all required documents first:\n',successDesc_tpl:'Thank you, {naam}. GTO Nederland has received your registration.'},
+  pl:{max_age_notice:'Ten wyciąg nie może być starszy niż 3 miesiące.',logoSub:'Rejestracja Montera',plbl1:'Dane',plbl2:'Dokumenty',plbl3:'Wyślij',lbl_s1:'Krok 1 z 3',lbl_s2:'Krok 2 z 3',lbl_s3:'Krok 3 z 3',lbl_t1:'Twoje dane',lbl_t2:'Prześlij dokumenty',lbl_t3:'Sprawdź i wyślij',lbl_d1:'Wypełnij swoje dane osobowe i firmowe.',lbl_d2:'Prześlij wszystkie wymagane dokumenty i podaj daty ważności.',lbl_d3:'Sprawdź swoje dane przed wysłaniem.',lbl_adres:'Adres',lbl_telefoon:'Numer telefonu',lbl_opt_tel:'(opcjonalne)',lbl_privacy_link:'Ochrona danych & informacje RODO',lbl_anders_tab:'Inne',lbl_anders_sub:'Międzynarodowe',lbl_handelsreg:'Numer rejestru handlowego',lbl_belasting:'Numer podatkowy',lbl_opt3:'(opcjonalne)',lbl_voornaam:'Imię',lbl_achternaam:'Nazwisko',lbl_bedrijfsnaam:'Nazwa firmy',lbl_geboortedatum:'Data urodzenia',lbl_geboorteplaats:'Miejsce urodzenia',lbl_email:'Adres e-mail',lbl_regtype:'Typ rejestracji',lbl_kvk:'Numer KvK',lbl_btw:'Numer VAT',lbl_regon:'Numer REGON',lbl_nip:'Numer NIP',lbl_opt1:'(opcjonalne)',lbl_opt2:'(opcjonalne)',lbl_send:'Wyślij do GTO',sendingTxt:'Wysyłanie do GTO Nederland...',lbl_success_title:'Rejestracja otrzymana!',lbl_btnNext1:'Dalej',lbl_btnNext2:'Sprawdź',lbl_ref:'Numer ref.:',err_req:'Wymagane',err_email:'Nieprawidłowy adres e-mail',err_kvk:'Wymagane (8 cyfr)',err_regon:'Wymagane (9 lub 14 cyfr)',drag:'Upuść plik tutaj',browse:'Dotknij, aby przeglądać',uploaded_lbl:'Przesłano:',of_lbl:'z',id_lbl:'Dokument tożsamości',id_nr:'Numer dokumentu',id_geldig:'Ważny do',id_id:'Dowód osobisty',id_passport:'Paszport',geldig_tot:'Ważny do',aangeschaft:'Sporządzono dnia',alert_missing:'Najpierw prześlij wszystkie wymagane dokumenty:\n',successDesc_tpl:'Dziękujemy, {naam}. GTO Nederland otrzymało Twoją rejestrację.'}
 };
 
 let lang = 'nl';
 let regType = 'kvk';
 let uploadedFiles = {};
 let idType = 'id';
-let polisJaNee = null;
 
 const DOC_CONFIG = {
   kvk: [
     {key:'kvkdoc', icon:'', nameKey:'KvK Uittreksel', subKey:'Uittreksel', datumKey:'kvkdoc_datum', datumLabel:'aangeschaft', hasUpload:true, required:true},
     {key:'vca',    icon:'',   nameKey:'VCA',             subKey:'Certificaat', datumKey:'vca_geldig',   datumLabel:'geldig_tot', hasUpload:true, required:true},
-    {key:'polis',  icon:'', nameKey:'Polis',           subKey:'Verzekering', datumKey:'polis_geldig', datumLabel:'geldig_tot', hasUpload:true, required:true,  hasJaNee:true},
+    {key:'polis',  icon:'', nameKey:'Polis',           subKey:'Verzekering', datumKey:'polis_geldig', datumLabel:'geldig_tot', hasUpload:true, required:true},
     {key:'id',     icon:'', nameKey:'ID',              subKey:'Identiteitsbewijs', datumKey:'id_geldig', datumLabel:'geldig_tot', hasUpload:false, required:true},
   ],
   regon: [
     {key:'ceidg',  icon:'', nameKey:'Ceidg document',             subKey:'Ceidg',          datumKey:'ceidg_datum',     datumLabel:'aangeschaft', hasUpload:true,  required:true},
     {key:'vca',    icon:'', nameKey:'VCA',                        subKey:'Certificaat',     datumKey:'vca_geldig',      datumLabel:'geldig_tot',  hasUpload:true,  required:true},
-    {key:'polis',  icon:'', nameKey:'Polis',                      subKey:'Verzekering',     datumKey:'polis_geldig',    datumLabel:'geldig_tot',  hasUpload:true,  required:true,  hasJaNee:true},
+    {key:'polis',  icon:'', nameKey:'Polis',                      subKey:'Verzekering',     datumKey:'polis_geldig',    datumLabel:'geldig_tot',  hasUpload:true,  required:true},
     {key:'id',     icon:'', nameKey:'ID',                         subKey:'Identiteitsbewijs', datumKey:'id_geldig',     datumLabel:'geldig_tot',  hasUpload:false, required:true},
     {key:'a1',     icon:'', nameKey:'A1 Verklaring',              subKey:'A1',              datumKey:'a1_geldig',       datumLabel:'geldig_tot',  hasUpload:true,  required:true},
   ],
   anders: [
     {key:'handelsreg', icon:'', nameKey:'Handelsregister Uittreksel', subKey:'Uittreksel',  datumKey:'handelsreg_datum', datumLabel:'aangeschaft', hasUpload:true,  required:true},
     {key:'vca',    icon:'', nameKey:'VCA',                        subKey:'Certificaat',     datumKey:'vca_geldig',      datumLabel:'geldig_tot',  hasUpload:true,  required:true},
-    {key:'polis',  icon:'', nameKey:'Polis',                      subKey:'Verzekering',     datumKey:'polis_geldig',    datumLabel:'geldig_tot',  hasUpload:true,  required:true,  hasJaNee:true},
+    {key:'polis',  icon:'', nameKey:'Polis',                      subKey:'Verzekering',     datumKey:'polis_geldig',    datumLabel:'geldig_tot',  hasUpload:true,  required:true},
     {key:'id',     icon:'', nameKey:'ID',                         subKey:'Identiteitsbewijs', datumKey:'id_geldig',     datumLabel:'geldig_tot',  hasUpload:false, required:true},
   ]
 };
@@ -560,12 +559,6 @@ function retranslateDocs(){
       if(lbl) lbl.textContent = d.datumLabel==='aangeschaft' ? t.aangeschaft : t.geldig_tot;
     }
   });
-  // Translate polis question
-  const polisVraag = document.getElementById('polis-vraag-lbl');
-  if(polisVraag){
-    const vraagMap = {nl:'Beschikt u over een bedrijfsaansprakelijkheidsverzekering?', en:'Do you have business liability insurance?', pl:'Czy posiadasz ubezpieczenie odpowiedzialności cywilnej?'};
-    polisVraag.textContent = vraagMap[lang] || vraagMap.nl;
-  }
   // Extra docs hint
   const extraHint = document.querySelector('#extra-drop-zone .upload-hint b');
   if(extraHint) extraHint.parentElement.innerHTML = '<b style="color:var(--accent);">'+t.browse+'</b> — max 10 '+{nl:'bestanden',en:'files',pl:'plików'}[lang]+' &middot; max 5MB per bestand';
@@ -581,7 +574,6 @@ function setRegType(type){
   document.getElementById('regon-fields').style.display  = type==='regon'  ? 'block' : 'none';
   document.getElementById('anders-fields').style.display = type==='anders' ? 'block' : 'none';
   uploadedFiles = {};
-  polisJaNee = null;
   extraFiles = [];
   renderExtraList();
   document.getElementById('extra-drop-inner').style.display='block';
@@ -604,39 +596,7 @@ function buildDocGrid(){
 
     let expandContent = '';
 
-    if(doc.key === 'polis'){
-      expandContent = `
-        <div style="padding-top:0.65rem;">
-          <div style="font-size:0.68rem;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.5rem;" id="polis-vraag-lbl">Beschikt u over een bedrijfsaansprakelijkheidsverzekering?</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.75rem;">
-            <button class="id-type-btn" id="polisbtn-ja" onclick="setPolisJaNee('ja')">&#10003; Ja</button>
-            <button class="id-type-btn" id="polisbtn-nee" onclick="setPolisJaNee('nee')">&#10005; Nee</button>
-          </div>
-          <div id="polis-upload-section" style="display:none;">
-            <div class="upload-zone" id="zone-polis"
-              ondragover="onDragOver(event,'polis')" ondragleave="onDragLeave('polis')" ondrop="onDrop(event,'polis')">
-              <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(event,'polis')">
-              <div class="upload-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round">
-                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-                  <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-              </div>
-              <div class="upload-title" id="ztitle-polis">${t.drag}</div>
-              <div class="upload-hint"><b>${t.browse}</b></div>
-            </div>
-            <div class="file-pill" id="pill-polis">
-              <div class="pill-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-              <span class="pill-name" id="pillname-polis">-</span>
-              <button class="pill-rm" onclick="removeFile('polis')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-            </div>
-            <div class="datum-field" style="margin-top:0.65rem;">
-              <label>${t.geldig_tot}</label>
-              <input type="date" id="datum-polis" onchange="checkDocComplete('polis')">
-            </div>
-          </div>
-        </div>`;
-    } else if(doc.key === 'id'){
+    if(doc.key === 'id'){
       expandContent = `
         <div class="id-panel">
           <div style="font-size:0.68rem;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.4rem;">${t.id_lbl}</div>
@@ -659,8 +619,14 @@ function buildDocGrid(){
           <svg style="flex-shrink:0;margin-top:1px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <span style="font-size:0.72rem;font-weight:600;color:#92400e;line-height:1.45;">${t.max_age_notice}</span>
         </div>` : '';
+      const vcaNummerField = (doc.key === 'vca') ? `
+        <div class="datum-field" style="margin-bottom:0.65rem;">
+          <label>VCA Nummer</label>
+          <input type="text" id="vca_nummer" oninput="checkDocComplete('vca')">
+        </div>` : '';
       expandContent = `
         ${maxAgeNotice}
+        ${vcaNummerField}
         <div class="upload-zone" id="zone-${doc.key}"
           ondragover="onDragOver(event,'${doc.key}')" ondragleave="onDragLeave('${doc.key}')" ondrop="onDrop(event,'${doc.key}')">
           <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(event,'${doc.key}')">
@@ -722,28 +688,6 @@ function setIdType(type){
   updateIdStatus();
 }
 
-function setPolisJaNee(keuze){
-  polisJaNee = keuze;
-  document.getElementById('polisbtn-ja').classList.toggle('active', keuze==='ja');
-  document.getElementById('polisbtn-nee').classList.toggle('active', keuze==='nee');
-  const section = document.getElementById('polis-upload-section');
-  if(keuze==='ja'){
-    section.style.display='block';
-  } else {
-    section.style.display='none';
-    // Mark polis as complete (skipped)
-    delete uploadedFiles['polis'];
-    uploadedFiles['polis_nee'] = true;
-    document.getElementById('card-polis').classList.add('uploaded');
-    document.getElementById('dot-polis').style.background='var(--green)';
-    updateCounter();
-  }
-  if(keuze==='ja'){
-    delete uploadedFiles['polis_nee'];
-    checkDocComplete('polis');
-  }
-}
-
 function updateIdStatus(){
   const nr = document.getElementById('id_nummer');
   const gd = document.getElementById('id_geldig');
@@ -800,7 +744,11 @@ function checkDocComplete(key){
   const hasFile = uploadedFiles[key] && uploadedFiles[key] !== null;
   const datumEl = document.getElementById('datum-'+key);
   const hasDatum = datumEl && datumEl.value;
-  const complete = hasFile && hasDatum;
+  let complete = hasFile && hasDatum;
+  if(key==='vca'){
+    const vcaNrEl = document.getElementById('vca_nummer');
+    complete = complete && vcaNrEl && vcaNrEl.value.trim();
+  }
   const card = document.getElementById('card-'+key);
   const dot = document.getElementById('dot-'+key);
   if(card) card.classList.toggle('uploaded', complete);
@@ -814,7 +762,12 @@ function updateCounter(){
     if(d.key==='id') return uploadedFiles['id'];
     const hasFile = uploadedFiles[d.key];
     const datumEl = document.getElementById('datum-'+d.key);
-    return hasFile && datumEl && datumEl.value;
+    if(!(hasFile && datumEl && datumEl.value)) return false;
+    if(d.key==='vca'){
+      const vcaNrEl = document.getElementById('vca_nummer');
+      return vcaNrEl && vcaNrEl.value.trim();
+    }
+    return true;
   }).length;
   document.getElementById('uploadCount').textContent = count;
 }
@@ -856,12 +809,14 @@ function toStep3(){
       const gd=document.getElementById('id_geldig');
       return !(nr&&nr.value&&gd&&gd.value);
     }
-    if(d.key==='polis'){
-      return !polisJaNee; // must choose ja or nee
-    }
     const hasFile = uploadedFiles[d.key];
     const datumEl = document.getElementById('datum-'+d.key);
-    return !(hasFile && datumEl && datumEl.value);
+    if(!(hasFile && datumEl && datumEl.value)) return true;
+    if(d.key==='vca'){
+      const vcaNrEl = document.getElementById('vca_nummer');
+      return !(vcaNrEl && vcaNrEl.value.trim());
+    }
+    return false;
   });
   if(missing.length){alert(t.alert_missing+missing.map(d=>'- '+d.nameKey).join('\n'));return;}
   buildSummary();
@@ -884,13 +839,11 @@ function buildSummary(){
       const gd=document.getElementById('id_geldig');
       complete=nr&&nr.value&&gd&&gd.value;
       fileLabel=complete?(idType==='id'?t.id_id:t.id_passport)+' · '+nr.value:'—';
-    } else if(d.key==='polis'){
-      if(polisJaNee==='nee'){complete=true;fileLabel='Geen verzekering';}
-      else if(polisJaNee==='ja'){
-        const datumEl=document.getElementById('datum-polis');
-        complete=uploadedFiles['polis']&&datumEl&&datumEl.value;
-        fileLabel=complete?uploadedFiles['polis'].name+' · '+datumEl.value:'—';
-      } else {complete=false;fileLabel='—';}
+    } else if(d.key==='vca'){
+      const datumEl=document.getElementById('datum-vca');
+      const vcaNrEl=document.getElementById('vca_nummer');
+      complete=uploadedFiles['vca']&&datumEl&&datumEl.value&&vcaNrEl&&vcaNrEl.value.trim();
+      fileLabel=complete?uploadedFiles['vca'].name+' · '+datumEl.value+' · VCA-nr: '+vcaNrEl.value.trim():'—';
     } else {
       const datumEl=document.getElementById('datum-'+d.key);
       complete=uploadedFiles[d.key]&&datumEl&&datumEl.value;
@@ -1065,7 +1018,7 @@ async function submitForm(){
     fd.append('geboortedatum',val('geboortedatum'));
     fd.append('geboorteplaats',val('geboorteplaats'));
     fd.append('reg_type',regType);
-    fd.append('polis_jaornee', polisJaNee||'nee');
+    fd.append('polis_jaornee', 'ja');
     fd.append('kvknummer',val('kvknummer'));
     fd.append('btwnummer',val('btwnummer'));
     fd.append('regonnummer',val('regonnummer'));
@@ -1075,6 +1028,7 @@ async function submitForm(){
     fd.append('id_type',idType);
     fd.append('id_nummer',document.getElementById('id_nummer')?document.getElementById('id_nummer').value:'');
     fd.append('id_geldig',document.getElementById('id_geldig')?document.getElementById('id_geldig').value:'');
+    fd.append('vca_nummer',document.getElementById('vca_nummer')?document.getElementById('vca_nummer').value:'');
     fd.append('referentie',ref);
     fd.append('lang',lang);
     const bedrijfParam = new URLSearchParams(window.location.search).get('bedrijf');
