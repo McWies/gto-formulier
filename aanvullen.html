@@ -56,6 +56,16 @@ h1{font-size:1.3rem;font-weight:800;letter-spacing:-0.03em;line-height:1.2;margi
 .msg.bad .icon{background:var(--red-bg);color:var(--red);}
 .msg p{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-top:0.4rem;}
 .hidden{display:none;}
+.notice{display:flex;gap:0.5rem;background:#fffbeb;border:1.5px solid #fde68a;border-radius:9px;padding:0.6rem 0.75rem;margin-bottom:0.65rem;font-size:0.72rem;font-weight:600;color:#92400e;line-height:1.45;}
+.id-type-row{display:flex;gap:0.5rem;margin-top:0.2rem;}
+.id-type-btn{flex:1;padding:0.65rem;border:1.5px solid var(--border);border-radius:10px;background:var(--light);font-family:var(--font);font-size:0.8rem;font-weight:700;color:var(--muted);cursor:pointer;}
+.id-type-btn.active{border-color:var(--accent);background:var(--accent-light);color:var(--accent);}
+.extra{margin-top:0.4rem;margin-bottom:0.9rem;}
+.extra-title{font-size:0.68rem;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.3rem;}
+.extra-title span{font-weight:500;text-transform:none;letter-spacing:0;opacity:0.7;}
+.extra-desc{font-size:0.75rem;color:var(--muted);margin-bottom:0.6rem;line-height:1.5;}
+.pill{display:flex;justify-content:space-between;align-items:center;background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;padding:0.45rem 0.65rem;margin-top:0.4rem;font-size:0.75rem;color:var(--green);font-weight:600;}
+.pill button{border:none;background:none;color:var(--muted);cursor:pointer;font-size:0.9rem;}
 .foot{text-align:center;font-size:0.68rem;color:var(--muted);margin-top:1.2rem;padding:0 1.5rem;line-height:1.5;}
 </style>
 </head>
@@ -79,6 +89,12 @@ h1{font-size:1.3rem;font-weight:800;letter-spacing:-0.03em;line-height:1.2;margi
       <h1 id="t_title"></h1>
       <p class="desc" id="t_desc"></p>
       <div id="docs"></div>
+      <div class="extra">
+        <div class="extra-title" id="t_extra"></div>
+        <div class="extra-desc" id="t_extradesc"></div>
+        <label class="drop"><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" id="extraInput"><span id="t_extradrop"></span></label>
+        <div id="extraList"></div>
+      </div>
       <button class="btn" id="sendBtn"></button>
     </div>
     <div id="okView" class="msg ok hidden"><div class="icon">✓</div><h1 id="t_ok"></h1><p id="t_okdesc"></p></div>
@@ -96,7 +112,7 @@ const T = {
       desc:'Beste {naam}, voor ons dossier hebben we van jou alleen de onderstaande documenten opnieuw nodig. Je hoeft verder niets in te vullen.',
       send:'Versturen',sending:'Bezig met versturen...',
       drop:'<strong>Tik om een bestand te kiezen</strong><br>PDF of foto, max. '+MAX_MB+' MB',
-      geldig:'Geldig tot',uittreksel:'Datum van het uittreksel',
+      geldig:'Geldig tot',uittreksel:'Vervaardigd op',max_age:'Dit uittreksel mag maximaal 3 maanden oud zijn.',vca_nr:'VCA Nummer',id_lbl:'Identiteitsbewijs',id_id:'ID kaart',id_passport:'Paspoort',id_nr:'Documentnummer',btw_lbl:'BTW-nummer',nip_lbl:'NIP-nummer',btw_hint:'Vul je btw-nummer in, bijvoorbeeld NL123456789B01.',nip_hint:'Vul je NIP-nummer in (10 cijfers).',err_text:'Verplicht',extra:'Aanvullende documenten',extra_opt:'(optioneel)',extradesc:'Heb je nog andere documenten? Je kunt ze hier toevoegen.',extradrop:'<strong>Tik om bestanden te kiezen</strong><br>max 10 bestanden · max 5 MB per bestand',extra_max:'Niet toegevoegd (max 10 bestanden van max 5 MB):',
       r_Verlopen:'Verlopen op {d}',r_Binnenkort:'Verloopt op {d}',r_Ontbreekt:'Ontbreekt in ons dossier',
       r_Teoud:'Graag een recent exemplaar',r_Ongeldig:'Btw-nummer niet geldig volgens VIES',
       err_file:'Kies een bestand',err_date:'Vul de datum in',err_big:'Bestand is te groot (max. '+MAX_MB+' MB)',
@@ -105,12 +121,12 @@ const T = {
       baddesc:'Deze link is niet (meer) geldig. Neem contact op met {bedrijf}.',
       senderr:'Versturen is niet gelukt. Probeer het opnieuw of neem contact op met {bedrijf}.',
       foot:'Je gegevens worden alleen gebruikt voor je dossier bij {bedrijf}.',
-      docs:{vca:'VCA-diploma',polis:'Verzekeringspolis (AVB)',kvk:'KvK-uittreksel',ceidg:'CEiDG-uittreksel',id:'Identiteitsbewijs',a1:'A1-verklaring'}},
+      docs:{vca:'VCA',polis:'Polis',kvk:'KvK Uittreksel',ceidg:'Ceidg document',id:'ID',a1:'A1 Verklaring',btw:'BTW-nummer'}},
   en:{sub:'Update documents',top:'Personal link',title:'Update your documents',
       desc:'Dear {naam}, we only need the documents below again for our records. You do not need to fill in anything else.',
       send:'Submit',sending:'Sending...',
       drop:'<strong>Tap to choose a file</strong><br>PDF or photo, max. '+MAX_MB+' MB',
-      geldig:'Valid until',uittreksel:'Date of the extract',
+      geldig:'Valid until',uittreksel:'Manufactured on',max_age:'This extract must not be older than 3 months.',vca_nr:'VCA Number',id_lbl:'Identity document',id_id:'ID card',id_passport:'Passport',id_nr:'Document number',btw_lbl:'VAT number',nip_lbl:'NIP number',btw_hint:'Enter your VAT number, e.g. NL123456789B01.',nip_hint:'Enter your NIP number (10 digits).',err_text:'Required',extra:'Additional documents',extra_opt:'(optional)',extradesc:'Do you have other documents? You can add them here.',extradrop:'<strong>Tap to choose files</strong><br>max 10 files · max 5 MB per file',extra_max:'Not added (max 10 files of max 5 MB):',
       r_Verlopen:'Expired on {d}',r_Binnenkort:'Expires on {d}',r_Ontbreekt:'Missing from our records',
       r_Teoud:'Please provide a recent copy',r_Ongeldig:'VAT number not valid according to VIES',
       err_file:'Please choose a file',err_date:'Please enter the date',err_big:'File is too large (max. '+MAX_MB+' MB)',
@@ -119,12 +135,12 @@ const T = {
       baddesc:'This link is not valid (anymore). Please contact {bedrijf}.',
       senderr:'Sending failed. Please try again or contact {bedrijf}.',
       foot:'Your data is only used for your file at {bedrijf}.',
-      docs:{vca:'VCA certificate',polis:'Liability insurance policy',kvk:'Chamber of Commerce extract',ceidg:'CEiDG extract',id:'ID document',a1:'A1 certificate'}},
+      docs:{vca:'VCA',polis:'Insurance policy',kvk:'KvK extract',ceidg:'Ceidg document',id:'ID',a1:'A1 certificate',btw:'VAT number'}},
   pl:{sub:'Uzupełnienie dokumentów',top:'Link osobisty',title:'Uzupełnij dokumenty',
       desc:'Dzień dobry {naam}, do naszej dokumentacji potrzebujemy ponownie tylko poniższych dokumentów. Nie musisz wypełniać niczego więcej.',
       send:'Wyślij',sending:'Wysyłanie...',
       drop:'<strong>Dotknij, aby wybrać plik</strong><br>PDF lub zdjęcie, maks. '+MAX_MB+' MB',
-      geldig:'Ważny do',uittreksel:'Data wyciągu',
+      geldig:'Ważny do',uittreksel:'Sporządzono dnia',max_age:'Ten wyciąg nie może być starszy niż 3 miesiące.',vca_nr:'Numer VCA',id_lbl:'Dokument tożsamości',id_id:'Dowód osobisty',id_passport:'Paszport',id_nr:'Numer dokumentu',btw_lbl:'Numer VAT',nip_lbl:'Numer NIP',btw_hint:'Podaj numer VAT, np. PL1234567890.',nip_hint:'Podaj numer NIP (10 cyfr).',err_text:'Wymagane',extra:'Dodatkowe dokumenty',extra_opt:'(opcjonalne)',extradesc:'Masz inne dokumenty? Możesz je tutaj dodać.',extradrop:'<strong>Dotknij, aby wybrać pliki</strong><br>maks. 10 plików · maks. 5 MB na plik',extra_max:'Nie dodano (maks. 10 plików po maks. 5 MB):',
       r_Verlopen:'Wygasł {d}',r_Binnenkort:'Wygasa {d}',r_Ontbreekt:'Brak w naszej dokumentacji',
       r_Teoud:'Prosimy o aktualny dokument',r_Ongeldig:'Numer VAT nieważny według VIES',
       err_file:'Wybierz plik',err_date:'Podaj datę',err_big:'Plik jest za duży (maks. '+MAX_MB+' MB)',
@@ -133,7 +149,7 @@ const T = {
       baddesc:'Ten link jest nieważny. Skontaktuj się z {bedrijf}.',
       senderr:'Wysyłanie nie powiodło się. Spróbuj ponownie lub skontaktuj się z {bedrijf}.',
       foot:'Twoje dane są wykorzystywane wyłącznie do Twojej dokumentacji w {bedrijf}.',
-      docs:{vca:'Certyfikat VCA',polis:'Polisa ubezpieczeniowa OC',kvk:'Wyciąg KvK',ceidg:'Wyciąg z CEiDG',id:'Dokument tożsamości',a1:'Zaświadczenie A1'}}
+      docs:{vca:'VCA',polis:'Polisa',kvk:'Wyciąg KvK',ceidg:'Dokument Ceidg',id:'ID',a1:'Zaświadczenie A1',btw:'Numer VAT / NIP'}}
 };
 
 // ---- token lezen (de handtekening wordt door de backend gecontroleerd) ----
@@ -150,7 +166,21 @@ const bedrijf = P && P.e === 'WEST' ? 'GTO West' : 'GTO Nederland';
 const files = {};
 const fmt = d => d ? d.split('-').reverse().join('-') : '';
 
-function docLabel(doc){ return T[lang].docs[doc.k === 'kvk' && P.c ? 'ceidg' : doc.k] || doc.k; }
+function docLabel(doc){
+  if(doc.k === 'btw') return P.c ? T[lang].nip_lbl : T[lang].btw_lbl;
+  return T[lang].docs[doc.k === 'kvk' && P.c ? 'ceidg' : doc.k] || doc.k;
+}
+const extraFiles = [];
+const MAX_EXTRA = 10, MAX_EXTRA_MB = 5;
+const waarden = {};   // ingevulde tekstvelden/datums per sleutel
+let idType = 'id';
+
+function veld(id, label, type, extra){ return `<div class="field"><label>${label}</label><input type="${type}" id="${id}" value="${(waarden[id]||'').replace(/"/g,'&quot;')}" ${extra||''}></div><div class="err" id="err_${id}">${T[lang].err_text}</div>`; }
+function uploadVeld(k){
+  const t = T[lang];
+  return `<label class="drop ${files[k] ? 'has' : ''}"><input type="file" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" id="file_${k}">
+    <span>${files[k] ? '✓ ' + files[k].name : t.drop}</span></label><div class="err" id="errf_${k}"></div>`;
+}
 
 function render(){
   const t = T[lang];
@@ -164,6 +194,10 @@ function render(){
   document.getElementById('t_ok').textContent = t.ok;
   document.getElementById('t_okdesc').textContent = t.okdesc.replace('{bedrijf}', bedrijf);
   document.getElementById('t_bad').textContent = t.bad;
+  document.getElementById('t_extra').innerHTML = `${t.extra} <span>${t.extra_opt}</span>`;
+  document.getElementById('t_extradesc').textContent = t.extradesc;
+  document.getElementById('t_extradrop').innerHTML = t.extradrop;
+  renderExtra();
   if(!P) return;
   document.getElementById('t_desc').textContent = t.desc.replace('{naam}', (P.n||'').split(' ')[0]);
   document.getElementById('sendBtn').textContent = t.send;
@@ -171,31 +205,61 @@ function render(){
   wrap.innerHTML = '';
   P.d.forEach(doc => {
     const k = doc.k;
-    const reasonKey = 'r_' + (doc.s || 'Ontbreekt').replace(/\s/g,'').replace('Verlooptbinnenkort','Binnenkort').replace('Teoud','Teoud');
+    const reasonKey = 'r_' + (doc.s || 'Ontbreekt').replace(/\s/g,'').replace('Verlooptbinnenkort','Binnenkort');
     const reason = (t[reasonKey] || t.r_Ontbreekt).replace('{d}', fmt(doc.v));
-    const dateLabel = k === 'kvk' ? t.uittreksel : t.geldig;
+    let inhoud = '';
+    if(k === 'id'){
+      inhoud = `<div class="field"><label>${t.id_lbl}</label><div class="id-type-row">
+          <button type="button" class="id-type-btn ${idType==='id'?'active':''}" data-id="id">${t.id_id}</button>
+          <button type="button" class="id-type-btn ${idType==='passport'?'active':''}" data-id="passport">${t.id_passport}</button></div></div>`
+        + veld('id_nummer', t.id_nr, 'text') + veld('date_id', t.geldig, 'date');
+    } else if(k === 'btw'){
+      inhoud = `<div class="desc" style="margin:0 0 0.2rem">${P.c ? t.nip_hint : t.btw_hint}</div>`
+        + veld('btw_nummer', P.c ? t.nip_lbl : t.btw_lbl, 'text', 'autocomplete="off"');
+    } else {
+      if(k === 'kvk') inhoud += `<div class="notice">${t.max_age}</div>`;
+      if(k === 'vca') inhoud += veld('vca_nummer', t.vca_nr, 'text');
+      inhoud += uploadVeld(k) + veld('date_' + k, k === 'kvk' ? t.uittreksel : t.geldig, 'date');
+    }
     const el = document.createElement('div');
-    el.className = 'doc' + (files[k] ? ' done' : '');
-    el.innerHTML = `
-      <div class="doc-head"><div class="doc-title">${docLabel(doc)}</div></div>
-      <div class="doc-reason ${doc.s === 'Verloopt binnenkort' ? 'soon' : ''}">${reason}</div>
-      <label class="drop ${files[k] ? 'has' : ''}" id="drop_${k}">
-        <input type="file" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" id="file_${k}">
-        <span>${files[k] ? '✓ ' + files[k].name : t.drop}</span>
-      </label>
-      <div class="err" id="errf_${k}"></div>
-      <div class="field"><label>${dateLabel}</label><input type="date" id="date_${k}" value="${doc._date || ''}"></div>
-      <div class="err" id="errd_${k}">${t.err_date}</div>`;
+    el.className = 'doc';
+    el.innerHTML = `<div class="doc-head"><div class="doc-title">${docLabel(doc)}</div></div>
+      <div class="doc-reason ${doc.s === 'Verloopt binnenkort' ? 'soon' : ''}">${reason}</div>${inhoud}`;
     wrap.appendChild(el);
-    el.querySelector('#file_' + k).addEventListener('change', e => {
+    el.querySelectorAll('input[type=text],input[type=date]').forEach(inp =>
+      inp.addEventListener('input', e => { waarden[e.target.id] = e.target.value; }));
+    el.querySelectorAll('.id-type-btn').forEach(b => b.addEventListener('click', () => { idType = b.dataset.id; render(); }));
+    const fi = el.querySelector('#file_' + k);
+    if(fi) fi.addEventListener('change', e => {
       const f = e.target.files[0];
       const err = document.getElementById('errf_' + k);
       if(f && f.size > MAX_MB * 1024 * 1024){ err.textContent = t.err_big; err.classList.add('show'); return; }
       files[k] = f; render();
     });
-    el.querySelector('#date_' + k).addEventListener('change', e => { doc._date = e.target.value; });
   });
 }
+
+function renderExtra(){
+  const lijst = document.getElementById('extraList');
+  lijst.innerHTML = '';
+  extraFiles.forEach((f, i) => {
+    const d = document.createElement('div');
+    d.className = 'pill';
+    d.innerHTML = `<span>✓ ${f.name}</span><button type="button" aria-label="verwijder">✕</button>`;
+    d.querySelector('button').addEventListener('click', () => { extraFiles.splice(i, 1); renderExtra(); });
+    lijst.appendChild(d);
+  });
+}
+document.getElementById('extraInput').addEventListener('change', e => {
+  const geweigerd = [];
+  Array.from(e.target.files).forEach(f => {
+    if(extraFiles.length >= MAX_EXTRA || f.size > MAX_EXTRA_MB * 1024 * 1024) geweigerd.push(f.name);
+    else extraFiles.push(f);
+  });
+  if(geweigerd.length) alert(T[lang].extra_max + '\n' + geweigerd.join('\n'));
+  e.target.value = '';
+  renderExtra();
+});
 
 function showBad(verlopen){
   document.getElementById('formView').classList.add('hidden');
@@ -206,14 +270,24 @@ function showBad(verlopen){
 
 document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; render(); }));
 
+function verplicht(id){
+  const ok = !!(waarden[id] || '').trim();
+  const e = document.getElementById('err_' + id);
+  if(e) e.classList.toggle('show', !ok);
+  return ok;
+}
+
 document.getElementById('sendBtn').addEventListener('click', async () => {
   const t = T[lang];
   let ok = true;
   P.d.forEach(doc => {
     const k = doc.k;
-    const ef = document.getElementById('errf_' + k), ed = document.getElementById('errd_' + k);
+    if(k === 'id'){ ok = verplicht('id_nummer') && ok; ok = verplicht('date_id') && ok; return; }
+    if(k === 'btw'){ ok = verplicht('btw_nummer') && ok; return; }
+    const ef = document.getElementById('errf_' + k);
     if(!files[k]){ ef.textContent = t.err_file; ef.classList.add('show'); ok = false; } else ef.classList.remove('show');
-    if(!doc._date){ ed.classList.add('show'); ok = false; } else ed.classList.remove('show');
+    ok = verplicht('date_' + k) && ok;
+    if(k === 'vca') ok = verplicht('vca_nummer') && ok;
   });
   if(!ok) return;
   const btn = document.getElementById('sendBtn');
@@ -223,9 +297,19 @@ document.getElementById('sendBtn').addEventListener('click', async () => {
     fd.append('token', token);
     fd.append('lang', lang);
     P.d.forEach(doc => {
-      fd.append('doc_' + doc.k, files[doc.k], files[doc.k].name);
-      fd.append('datum_' + doc.k, doc._date);
+      const k = doc.k;
+      if(k === 'id'){
+        fd.append('id_type', idType); fd.append('id_nummer', waarden.id_nummer.trim()); fd.append('datum_id', waarden.date_id);
+      } else if(k === 'btw'){
+        fd.append('btw_nummer', waarden.btw_nummer.trim());
+      } else {
+        fd.append('doc_' + k, files[k], files[k].name);
+        fd.append('datum_' + k, waarden['date_' + k]);
+        if(k === 'vca') fd.append('vca_nummer', waarden.vca_nummer.trim());
+      }
     });
+    extraFiles.forEach((f, i) => fd.append('extra_' + (i + 1), f, f.name));
+    fd.append('extra_count', extraFiles.length);
     const resp = await fetch(BACKEND_URL + '/aanvulling', {method:'POST', body:fd});
     const res = await resp.json().catch(() => ({ok:false}));
     if(res.ok){
