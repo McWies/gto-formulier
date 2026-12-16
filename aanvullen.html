@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>GTO – Documenten aanvullen</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f9;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--light:#f8fafc;
+  --accent:#e8401c;--accent-light:#fff1ee;--green:#16a34a;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --red:#dc2626;--red-bg:#fef2f2;--yellow:#d97706;--yellow-bg:#fffbeb;
+  --shadow-lg:0 4px 6px rgba(0,0,0,0.05),0 10px 40px rgba(0,0,0,0.1);
+  --radius:14px;--font:'Plus Jakarta Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;position:relative;}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:240px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#e8401c15 100%);z-index:0;}
+.page{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 0 3rem;}
+.header{padding:1.5rem 1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.header-logo{display:flex;align-items:center;gap:0.6rem;}
+.logo-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),#ff6b47);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(232,64,28,0.35);}
+.logo-mark svg{width:19px;height:19px;}
+.logo-text{font-size:0.95rem;font-weight:800;color:#fff;letter-spacing:-0.02em;}
+.logo-sub{font-size:0.62rem;color:rgba(255,255,255,0.55);font-weight:500;margin-top:-1px;}
+.lang-switcher{display:flex;gap:0.35rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:100px;padding:0.25rem 0.35rem;}
+.lang-btn{padding:0.3rem 0.6rem;border-radius:100px;border:none;background:none;cursor:pointer;font-family:var(--font);font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.5);}
+.lang-btn.active{background:rgba(255,255,255,0.18);color:#fff;}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lg);margin:0 1rem;}
+.card-body{padding:1.5rem 1.25rem 1.75rem;}
+.label-top{font-size:0.67rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.25rem;}
+h1{font-size:1.3rem;font-weight:800;letter-spacing:-0.03em;line-height:1.2;margin-bottom:0.4rem;}
+.desc{font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:1.3rem;}
+.doc{border:1.5px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:0.9rem;}
+.doc.done{border-color:var(--green-border);background:var(--green-bg);}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;margin-bottom:0.2rem;}
+.doc-title{font-weight:800;font-size:0.95rem;}
+.doc-reason{font-size:0.75rem;color:var(--red);font-weight:600;margin-bottom:0.75rem;}
+.doc-reason.soon{color:var(--yellow);}
+.drop{display:block;border:1.5px dashed #cbd5e1;border-radius:10px;padding:0.9rem;text-align:center;cursor:pointer;background:var(--light);font-size:0.8rem;color:var(--muted);}
+.drop strong{color:var(--accent);}
+.drop.has{border-style:solid;border-color:var(--green);color:var(--green);background:#fff;font-weight:600;}
+.drop input{display:none;}
+.field{margin-top:0.7rem;}
+.field label{display:block;font-size:0.66rem;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.3rem;}
+.field input{width:100%;padding:0.75rem 0.9rem;background:var(--light);border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);font-size:0.9rem;color:var(--text);outline:none;}
+.field input:focus{border-color:var(--accent);background:#fff;}
+.err{font-size:0.7rem;color:var(--red);margin-top:0.3rem;display:none;}
+.err.show{display:block;}
+.btn{width:100%;padding:0.95rem;border:none;border-radius:12px;background:var(--accent);color:#fff;font-family:var(--font);font-size:0.95rem;font-weight:800;cursor:pointer;margin-top:0.6rem;box-shadow:0 4px 14px rgba(232,64,28,0.35);}
+.btn:disabled{opacity:0.6;cursor:default;}
+.msg{text-align:center;padding:1rem 0.5rem;}
+.msg .icon{width:58px;height:58px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.7rem;}
+.msg.ok .icon{background:var(--green-bg);color:var(--green);}
+.msg.bad .icon{background:var(--red-bg);color:var(--red);}
+.msg p{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-top:0.4rem;}
+.hidden{display:none;}
+.foot{text-align:center;font-size:0.68rem;color:var(--muted);margin-top:1.2rem;padding:0 1.5rem;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="header-logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg></div>
+      <div><div class="logo-text" id="bedrijf">GTO</div><div class="logo-sub" id="t_sub"></div></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn" data-l="nl">NL</button>
+      <button class="lang-btn" data-l="en">EN</button>
+      <button class="lang-btn" data-l="pl">PL</button>
+    </div>
+  </div>
+
+  <div class="card"><div class="card-body">
+    <div id="formView" class="hidden">
+      <div class="label-top" id="t_top"></div>
+      <h1 id="t_title"></h1>
+      <p class="desc" id="t_desc"></p>
+      <div id="docs"></div>
+      <button class="btn" id="sendBtn"></button>
+    </div>
+    <div id="okView" class="msg ok hidden"><div class="icon">✓</div><h1 id="t_ok"></h1><p id="t_okdesc"></p></div>
+    <div id="badView" class="msg bad hidden"><div class="icon">!</div><h1 id="t_bad"></h1><p id="t_baddesc"></p></div>
+  </div></div>
+  <p class="foot" id="t_foot"></p>
+</div>
+
+<script>
+const BACKEND_URL = 'https://gto-registratie.onrender.com';
+const MAX_MB = 15;
+
+const T = {
+  nl:{sub:'Documenten aanvullen',top:'Persoonlijke link',title:'Documenten aanvullen',
+      desc:'Beste {naam}, voor ons dossier hebben we van jou alleen de onderstaande documenten opnieuw nodig. Je hoeft verder niets in te vullen.',
+      send:'Versturen',sending:'Bezig met versturen...',
+      drop:'<strong>Tik om een bestand te kiezen</strong><br>PDF of foto, max. '+MAX_MB+' MB',
+      geldig:'Geldig tot',uittreksel:'Datum van het uittreksel',
+      r_Verlopen:'Verlopen op {d}',r_Binnenkort:'Verloopt op {d}',r_Ontbreekt:'Ontbreekt in ons dossier',
+      r_Teoud:'Graag een recent exemplaar',r_Ongeldig:'Btw-nummer niet geldig volgens VIES',
+      err_file:'Kies een bestand',err_date:'Vul de datum in',err_big:'Bestand is te groot (max. '+MAX_MB+' MB)',
+      ok:'Bedankt!',okdesc:'{bedrijf} heeft je documenten ontvangen. Je hoeft verder niets te doen.',
+      bad:'Link niet geldig',baddesc_verlopen:'Deze link is verlopen. Neem contact op met {bedrijf} voor een nieuwe link.',
+      baddesc:'Deze link is niet (meer) geldig. Neem contact op met {bedrijf}.',
+      senderr:'Versturen is niet gelukt. Probeer het opnieuw of neem contact op met {bedrijf}.',
+      foot:'Je gegevens worden alleen gebruikt voor je dossier bij {bedrijf}.',
+      docs:{vca:'VCA-diploma',polis:'Verzekeringspolis (AVB)',kvk:'KvK-uittreksel',ceidg:'CEiDG-uittreksel',id:'Identiteitsbewijs',a1:'A1-verklaring'}},
+  en:{sub:'Update documents',top:'Personal link',title:'Update your documents',
+      desc:'Dear {naam}, we only need the documents below again for our records. You do not need to fill in anything else.',
+      send:'Submit',sending:'Sending...',
+      drop:'<strong>Tap to choose a file</strong><br>PDF or photo, max. '+MAX_MB+' MB',
+      geldig:'Valid until',uittreksel:'Date of the extract',
+      r_Verlopen:'Expired on {d}',r_Binnenkort:'Expires on {d}',r_Ontbreekt:'Missing from our records',
+      r_Teoud:'Please provide a recent copy',r_Ongeldig:'VAT number not valid according to VIES',
+      err_file:'Please choose a file',err_date:'Please enter the date',err_big:'File is too large (max. '+MAX_MB+' MB)',
+      ok:'Thank you!',okdesc:'{bedrijf} has received your documents. Nothing else is needed.',
+      bad:'Link not valid',baddesc_verlopen:'This link has expired. Please contact {bedrijf} for a new link.',
+      baddesc:'This link is not valid (anymore). Please contact {bedrijf}.',
+      senderr:'Sending failed. Please try again or contact {bedrijf}.',
+      foot:'Your data is only used for your file at {bedrijf}.',
+      docs:{vca:'VCA certificate',polis:'Liability insurance policy',kvk:'Chamber of Commerce extract',ceidg:'CEiDG extract',id:'ID document',a1:'A1 certificate'}},
+  pl:{sub:'Uzupełnienie dokumentów',top:'Link osobisty',title:'Uzupełnij dokumenty',
+      desc:'Dzień dobry {naam}, do naszej dokumentacji potrzebujemy ponownie tylko poniższych dokumentów. Nie musisz wypełniać niczego więcej.',
+      send:'Wyślij',sending:'Wysyłanie...',
+      drop:'<strong>Dotknij, aby wybrać plik</strong><br>PDF lub zdjęcie, maks. '+MAX_MB+' MB',
+      geldig:'Ważny do',uittreksel:'Data wyciągu',
+      r_Verlopen:'Wygasł {d}',r_Binnenkort:'Wygasa {d}',r_Ontbreekt:'Brak w naszej dokumentacji',
+      r_Teoud:'Prosimy o aktualny dokument',r_Ongeldig:'Numer VAT nieważny według VIES',
+      err_file:'Wybierz plik',err_date:'Podaj datę',err_big:'Plik jest za duży (maks. '+MAX_MB+' MB)',
+      ok:'Dziękujemy!',okdesc:'{bedrijf} otrzymało Twoje dokumenty. Nic więcej nie trzeba robić.',
+      bad:'Link nieważny',baddesc_verlopen:'Ten link wygasł. Skontaktuj się z {bedrijf}, aby otrzymać nowy link.',
+      baddesc:'Ten link jest nieważny. Skontaktuj się z {bedrijf}.',
+      senderr:'Wysyłanie nie powiodło się. Spróbuj ponownie lub skontaktuj się z {bedrijf}.',
+      foot:'Twoje dane są wykorzystywane wyłącznie do Twojej dokumentacji w {bedrijf}.',
+      docs:{vca:'Certyfikat VCA',polis:'Polisa ubezpieczeniowa OC',kvk:'Wyciąg KvK',ceidg:'Wyciąg z CEiDG',id:'Dokument tożsamości',a1:'Zaświadczenie A1'}}
+};
+
+// ---- token lezen (de handtekening wordt door de backend gecontroleerd) ----
+const token = new URLSearchParams(location.search).get('t') || '';
+let P = null;
+try{
+  const b64 = token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/');
+  const json = decodeURIComponent(escape(atob(b64 + '==='.slice((b64.length + 3) % 4))));
+  P = JSON.parse(json);
+}catch(e){ P = null; }
+
+let lang = (P && ['nl','en','pl'].includes((P.t||'').toLowerCase())) ? P.t.toLowerCase() : 'nl';
+const bedrijf = P && P.e === 'WEST' ? 'GTO West' : 'GTO Nederland';
+const files = {};
+const fmt = d => d ? d.split('-').reverse().join('-') : '';
+
+function docLabel(doc){ return T[lang].docs[doc.k === 'kvk' && P.c ? 'ceidg' : doc.k] || doc.k; }
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.l === lang));
+  document.getElementById('bedrijf').textContent = bedrijf;
+  document.getElementById('t_sub').textContent = t.sub;
+  document.getElementById('t_foot').textContent = t.foot.replace('{bedrijf}', bedrijf);
+  document.title = bedrijf + ' – ' + t.sub;
+  ['top','title'].forEach(k => document.getElementById('t_'+k).textContent = t[k]);
+  document.getElementById('t_ok').textContent = t.ok;
+  document.getElementById('t_okdesc').textContent = t.okdesc.replace('{bedrijf}', bedrijf);
+  document.getElementById('t_bad').textContent = t.bad;
+  if(!P) return;
+  document.getElementById('t_desc').textContent = t.desc.replace('{naam}', (P.n||'').split(' ')[0]);
+  document.getElementById('sendBtn').textContent = t.send;
+  const wrap = document.getElementById('docs');
+  wrap.innerHTML = '';
+  P.d.forEach(doc => {
+    const k = doc.k;
+    const reasonKey = 'r_' + (doc.s || 'Ontbreekt').replace(/\s/g,'').replace('Verlooptbinnenkort','Binnenkort').replace('Teoud','Teoud');
+    const reason = (t[reasonKey] || t.r_Ontbreekt).replace('{d}', fmt(doc.v));
+    const dateLabel = k === 'kvk' ? t.uittreksel : t.geldig;
+    const el = document.createElement('div');
+    el.className = 'doc' + (files[k] ? ' done' : '');
+    el.innerHTML = `
+      <div class="doc-head"><div class="doc-title">${docLabel(doc)}</div></div>
+      <div class="doc-reason ${doc.s === 'Verloopt binnenkort' ? 'soon' : ''}">${reason}</div>
+      <label class="drop ${files[k] ? 'has' : ''}" id="drop_${k}">
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,image/*,application/pdf" id="file_${k}">
+        <span>${files[k] ? '✓ ' + files[k].name : t.drop}</span>
+      </label>
+      <div class="err" id="errf_${k}"></div>
+      <div class="field"><label>${dateLabel}</label><input type="date" id="date_${k}" value="${doc._date || ''}"></div>
+      <div class="err" id="errd_${k}">${t.err_date}</div>`;
+    wrap.appendChild(el);
+    el.querySelector('#file_' + k).addEventListener('change', e => {
+      const f = e.target.files[0];
+      const err = document.getElementById('errf_' + k);
+      if(f && f.size > MAX_MB * 1024 * 1024){ err.textContent = t.err_big; err.classList.add('show'); return; }
+      files[k] = f; render();
+    });
+    el.querySelector('#date_' + k).addEventListener('change', e => { doc._date = e.target.value; });
+  });
+}
+
+function showBad(verlopen){
+  document.getElementById('formView').classList.add('hidden');
+  document.getElementById('badView').classList.remove('hidden');
+  const t = T[lang];
+  document.getElementById('t_baddesc').textContent = (verlopen ? t.baddesc_verlopen : t.baddesc).replace('{bedrijf}', bedrijf);
+}
+
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; render(); }));
+
+document.getElementById('sendBtn').addEventListener('click', async () => {
+  const t = T[lang];
+  let ok = true;
+  P.d.forEach(doc => {
+    const k = doc.k;
+    const ef = document.getElementById('errf_' + k), ed = document.getElementById('errd_' + k);
+    if(!files[k]){ ef.textContent = t.err_file; ef.classList.add('show'); ok = false; } else ef.classList.remove('show');
+    if(!doc._date){ ed.classList.add('show'); ok = false; } else ed.classList.remove('show');
+  });
+  if(!ok) return;
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true; btn.textContent = t.sending;
+  try{
+    const fd = new FormData();
+    fd.append('token', token);
+    fd.append('lang', lang);
+    P.d.forEach(doc => {
+      fd.append('doc_' + doc.k, files[doc.k], files[doc.k].name);
+      fd.append('datum_' + doc.k, doc._date);
+    });
+    const resp = await fetch(BACKEND_URL + '/aanvulling', {method:'POST', body:fd});
+    const res = await resp.json().catch(() => ({ok:false}));
+    if(res.ok){
+      document.getElementById('formView').classList.add('hidden');
+      document.getElementById('okView').classList.remove('hidden');
+    }else if(res.error === 'verlopen' || res.error === 'ongeldig'){
+      showBad(res.error === 'verlopen');
+    }else{
+      throw new Error(res.error || 'fout');
+    }
+  }catch(e){
+    btn.disabled = false; btn.textContent = t.send;
+    alert(t.senderr.replace('{bedrijf}', bedrijf));
+  }
+});
+
+render();
+if(!P || !Array.isArray(P.d) || !P.d.length){ showBad(false); }
+else if(P.x && Date.now() / 1000 > P.x){ showBad(true); }
+else { document.getElementById('formView').classList.remove('hidden'); }
+</script>
+</body>
+</html>
