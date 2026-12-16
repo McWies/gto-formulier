@@ -180,7 +180,7 @@ function render(){
       <div class="doc-head"><div class="doc-title">${docLabel(doc)}</div></div>
       <div class="doc-reason ${doc.s === 'Verloopt binnenkort' ? 'soon' : ''}">${reason}</div>
       <label class="drop ${files[k] ? 'has' : ''}" id="drop_${k}">
-        <input type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,image/*,application/pdf" id="file_${k}">
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png,image/jpeg,image/png,application/pdf" id="file_${k}">
         <span>${files[k] ? '✓ ' + files[k].name : t.drop}</span>
       </label>
       <div class="err" id="errf_${k}"></div>
